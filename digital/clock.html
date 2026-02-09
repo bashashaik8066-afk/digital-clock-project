@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:linear-gradient(to right, rgb(87, 75, 133), rgb(167, 4, 118));
+            color: white;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+        }
+        .clockBox{
+            background-color: #0f0f0f;
+            height: 25%;
+            width: 40%;
+            border-radius: 10px;
+            border: none;
+            text-align: center
+        }
+        .clockTime{
+            font-size: 45px;
+            font-weight: 500;
+        }
+        .dayTime{
+            font-family: 20px;
+            color: yellow;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="clockBox">
+    <h1 class="clockTime" id="time">00:00:00 AM</h1>
+    <p class="dayTime" id="day">Saturday, 31 Jan 2026</p>
+    </div>
+
+    <script>
+        function updateClock(){
+
+        let date = new Date();
+
+        let h = date.getHours();
+        let m = date.getMinutes();
+        let s = date.getSeconds();
+
+        let ampm = h <= 12 ? "AM" : "PM";
+
+        h = h % 12 || 12;
+
+        h = h < 10 ? "0"+h : h;
+        m = m < 10 ? "0"+m : m;    
+        s = s < 10 ? "0"+s : s;
+        
+        document.getElementById("time").innerHTML = `
+        ${h}:${m}:${s} ${ampm}
+        `;
+        let days = ["Mondays", "Tuesday", "Wednessday", "Thursday", "Friday", "Saturday"];
+        let months = ["Jan", "Feb", "Mar","Apl", "May","June","July","Aug","Sep","Nov","Dec"];
+        document.getElementById("day").innerHTML=`
+        ${days[date.getDay()-1]} ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}
+        `
+        }
+
+        setInterval(updateClock,1000);
+        updateClock();
+        </script>
+</body>
+</html>
